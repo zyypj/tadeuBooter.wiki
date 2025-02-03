@@ -128,7 +128,8 @@ Este repositório está em construção e em breve terá explicações detalhada
 ---
 
 ## Agradecimentos
-Obrigado ao [**[syncwrld](https://github.com/syncwrld)**](https://github.com/syncwrld) pela disponibilidade de alguns códigos.
+
+Obrigado ao [**syncwrld**](https://github.com/syncwrld) pela disponibilidade de alguns códigos.
 
 ---
 
@@ -139,7 +140,7 @@ Contribuições são bem-vindas! Se encontrar problemas ou tiver sugestões de m
 
 ## Links úteis
 
-- [[JitPack - TadeuBooter](https://jitpack.io/#zyypj/tadeuBooter/v0.5)](https://jitpack.io/#zyypj/tadeuBooter/v0.5)
+- [[JitPack - TadeuBooter](https://jitpack.io/#zyypj/tadeuBooter/v0.5)](https://jitpack.io/#zyypj/tadeuBooter/v1.3.0)
 - [[Repositório no GitHub](https://github.com/zyypj/tadeuBooter)](https://github.com/zyypj/tadeuBooter)
 
 ---
