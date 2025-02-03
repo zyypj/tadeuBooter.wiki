@@ -140,8 +140,8 @@ Contribuições são bem-vindas! Se encontrar problemas ou tiver sugestões de m
 
 ## Links úteis
 
-- [[JitPack - TadeuBooter](https://jitpack.io/#zyypj/tadeuBooter/v0.5)](https://jitpack.io/#zyypj/tadeuBooter/v1.3.0)
-- [[Repositório no GitHub](https://github.com/zyypj/tadeuBooter)](https://github.com/zyypj/tadeuBooter)
+- [[JitPack - TadeuBooter]](https://jitpack.io/#zyypj/tadeuBooter/v1.3.0)
+- [[Repositório no GitHub]](https://github.com/zyypj/tadeuBooter)](https://github.com/zyypj/tadeuBooter)
 
 ---
 
