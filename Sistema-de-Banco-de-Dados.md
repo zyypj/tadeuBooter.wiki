@@ -8,7 +8,7 @@ Este documento detalha o sistema de banco de dados do **TadeuBooter**, explicand
 
 O sistema de banco de dados do **TadeuBooter** foi projetado para fornecer uma camada de persistência eficiente e flexível para armazenar dados. Ele suporta múltiplos bancos de dados, incluindo **SQLite** e **MySQL**, permitindo que os desenvolvedores escolham a melhor opção para suas necessidades.
 
-### ✅ Por que usar esse sistema?
+### Por que usar esse sistema?
 - **Abstração Total**: Permite trabalhar com diferentes bancos de dados sem modificar código.
 - **Gerenciamento Automático**: Controla conexões, inserções, atualizações e exclusões de maneira simplificada.
 - **Flexibilidade**: Funciona tanto com **SQLite** (banco de dados local) quanto com **MySQL** (banco de dados remoto).
