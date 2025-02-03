@@ -4,7 +4,7 @@ Este documento detalha o sistema de banco de dados do **TadeuBooter**, explicand
 
 ---
 
-## 📌 Introdução
+## Introdução
 
 O sistema de banco de dados do **TadeuBooter** foi projetado para fornecer uma camada de persistência eficiente e flexível para armazenar dados. Ele suporta múltiplos bancos de dados, incluindo **SQLite** e **MySQL**, permitindo que os desenvolvedores escolham a melhor opção para suas necessidades.
 
@@ -16,7 +16,7 @@ O sistema de banco de dados do **TadeuBooter** foi projetado para fornecer uma c
 
 ---
 
-## ⚙️ Como Funciona?
+## Como Funciona?
 
 O sistema de banco de dados segue um modelo baseado em **herança e abstração**, permitindo fácil customização e suporte a múltiplas implementações de armazenamento.
 
@@ -36,17 +36,17 @@ O sistema de banco de dados segue um modelo baseado em **herança e abstração*
 
 ---
 
-## 🏗 Como Foi Implementado?
+## Como Foi Implementado?
 
 A implementação é baseada em **classes genéricas e herança**, permitindo uma organização modular. Cada banco de dados implementa sua própria versão do método `getJdbcUrl()`, garantindo compatibilidade com diferentes SGBDs.
 
-**📌 Padrões Utilizados:**
+**Padrões Utilizados:**
 - **Factory Method** para criar bancos de dados dinamicamente.
 - **Singleton** para registrar instâncias de bancos de dados.
 - **DAO (Data Access Object)** para manipulação de dados de forma independente da lógica do negócio.
 
 ### 🔹 Código Base das Classes Principais
-#### 📂 `DatabaseHolder`
+#### `DatabaseHolder`
 Gerencia a conexão do banco de dados e fornece acesso ao diretório de arquivos e logger.
 ```java
 public interface DatabaseHolder<H> {
@@ -57,7 +57,7 @@ public interface DatabaseHolder<H> {
 }
 ```
 
-#### 📂 `Database`
+#### `Database`
 Classe base para gerenciamento de conexões e operações SQL.
 ```java
 public abstract class Database<M extends DatabaseModel<?>> {
@@ -74,7 +74,7 @@ public abstract class Database<M extends DatabaseModel<?>> {
 }
 ```
 
-#### 📂 `SQLiteDatabase`
+#### `SQLiteDatabase`
 Implementação do banco de dados SQLite.
 ```java
 public class SQLiteDatabase extends Database<SQLiteDatabaseModel> {
@@ -90,7 +90,7 @@ public class SQLiteDatabase extends Database<SQLiteDatabaseModel> {
 }
 ```
 
-#### 📂 `MySQLDatabase`
+#### `MySQLDatabase`
 Implementação do banco de dados MySQL.
 ```java
 public class MySQLDatabase extends Database<MySQLDatabaseModel> {
@@ -106,7 +106,7 @@ public class MySQLDatabase extends Database<MySQLDatabaseModel> {
 
 ---
 
-## 🚀 Como Usar?
+## Como Usar?
 
 ### 1️⃣ Criando uma Conexão com o Banco de Dados
 
@@ -150,7 +150,7 @@ database.close();
 
 ---
 
-## 📌 Conclusão
+## Conclusão
 
 O sistema de banco de dados do **TadeuBooter** facilita a persistência de dados no Minecraft, oferecendo suporte para SQLite e MySQL de maneira flexível e modular. Com ele, você pode criar, consultar e manipular bancos de dados de maneira eficiente, sem precisar lidar com complexidades do JDBC manualmente.
 
