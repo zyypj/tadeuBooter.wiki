@@ -1,4 +1,4 @@
-# Sistema de Banco de Dados - TadeuBooter
+# Sistema de Banco de Dados
 
 Este documento detalha o sistema de banco de dados do **TadeuBooter**, explicando seu funcionamento, as razões para usá-lo, suas funcionalidades, estrutura e exemplos práticos de uso.
 
