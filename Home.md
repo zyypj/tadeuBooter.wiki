@@ -122,11 +122,6 @@ tasks {
 
 ---
 
-## Documentação em Desenvolvimento
-Este repositório está em construção e em breve terá explicações detalhadas sobre o uso de cada funcionalidade.
-
----
-
 ## Agradecimentos
 
 Obrigado ao [**syncwrld**](https://github.com/syncwrld) pela disponibilidade de alguns códigos.
