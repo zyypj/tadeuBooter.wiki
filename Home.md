@@ -8,7 +8,7 @@ Bem-vindo ao repositório **TadeuBooter**. Este projeto tem como objetivo fornec
 
 ### 1. Adicionando a Dependência
 
-O **TadeuBooter** está disponível no [[JitPack](https://jitpack.io/)](https://jitpack.io/), facilitando sua integração com projetos que utilizam Maven ou Gradle.
+O **TadeuBooter** está disponível no [[JitPack]](https://jitpack.io/), facilitando sua integração com projetos que utilizam Maven ou Gradle.
 
 #### Maven
 Adicione o repositório JitPack ao `pom.xml`:
@@ -25,7 +25,7 @@ E a dependência:
 <dependency>
     <groupId>com.github.zyypj</groupId>
     <artifactId>tadeuBooter</artifactId>
-    <version>1.3.0</version>
+    <version>1.3.1</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ repositories {
 E a dependência:
 ```gradle
 dependencies {
-    implementation 'com.github.zyypj:tadeuBooter:1.3.0'
+    implementation 'com.github.zyypj:tadeuBooter:1.3.1'
 }
 ```
 
@@ -61,7 +61,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.zyypj:tadeuBooter:1.3.0'
+    implementation 'com.github.zyypj:tadeuBooter:1.3.1'
 }
 
 shadowJar {
@@ -134,14 +134,14 @@ Obrigado ao [**syncwrld**](https://github.com/syncwrld) pela disponibilidade de 
 ---
 
 ## Contribuições e Feedback
-Contribuições são bem-vindas! Se encontrar problemas ou tiver sugestões de melhorias, sinta-se à vontade para abrir uma [[issue](https://github.com/zyypj/tadeuBooter/issues)](https://github.com/zyypj/tadeuBooter/issues) ou enviar um [[pull request](https://github.com/zyypj/tadeuBooter/pulls)](https://github.com/zyypj/tadeuBooter/pulls).
+Contribuições são bem-vindas! Se encontrar problemas ou tiver sugestões de melhorias, sinta-se à vontade para abrir uma [issue](https://github.com/zyypj/tadeuBooter/issues) ou enviar um [pull request](https://github.com/zyypj/tadeuBooter/pulls).
 
 ---
 
 ## Links úteis
 
-- [[JitPack - TadeuBooter]](https://jitpack.io/#zyypj/tadeuBooter/v1.3.0)
-- [[Repositório no GitHub]](https://github.com/zyypj/tadeuBooter)](https://github.com/zyypj/tadeuBooter)
+- [JitPack - TadeuBooter](https://jitpack.io/#zyypj/tadeuBooter/v1.3.1)
+- [Repositório no GitHub](https://github.com/zyypj/tadeuBooter)
 
 ---
 
