@@ -25,7 +25,7 @@ E a dependência:
 <dependency>
     <groupId>com.github.zyypj</groupId>
     <artifactId>tadeuBooter</artifactId>
-    <version>1.3.5</version>
+    <version>1.3.8.1</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ repositories {
 E a dependência:
 ```gradle
 dependencies {
-    implementation 'com.github.zyypj:tadeuBooter:1.3.5'
+    implementation 'com.github.zyypj:tadeuBooter:1.3.8.1'
 }
 ```
 
@@ -61,11 +61,11 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.zyypj:tadeuBooter:1.3.5'
+    implementation 'com.github.zyypj:tadeuBooter:1.3.8.1'
 }
 
 shadowJar {
-    relocate 'com.github.zyypj.tadeuBooter', 'com.github.zyypj.lcteams.relocated.tadeuBooter'
+    relocate 'com.github.zyypj.tadeuBooter', 'com.github.zyypj.relocated.tadeuBooter'
     minimize()
 }
 
@@ -94,7 +94,7 @@ tasks {
                         <relocations>
                             <relocation>
                                 <pattern>com.github.zyypj.tadeuBooter</pattern>
-                                <shadedPattern>com.github.zyypj.lcteams.relocated.tadeuBooter</shadedPattern>
+                                <shadedPattern>com.github.zyypj.relocated.tadeuBooter</shadedPattern>
                             </relocation>
                         </relocations>
                     </configuration>
