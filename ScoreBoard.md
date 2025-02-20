@@ -47,7 +47,7 @@ Para exibir um placar para um jogador específico, crie uma instância da classe
 Player player = Bukkit.getPlayer("JogadorExemplo");
 if (player != null) {
     ScoreBoard scoreBoard = new ScoreBoard(player);
-    scoreBoard.updateTitle(ChatColor.GREEN + "Meu Placar");
+    scoreBoard.updateTitle("§aMeu Placar");
     scoreBoard.updateLines(
         "",  
         "§eKills: §c10",
@@ -61,7 +61,7 @@ if (player != null) {
 Para alterar o título do placar dinamicamente, utilize:
 
 ```java
-scoreBoard.updateTitle(ChatColor.BLUE + "Novo Título");
+scoreBoard.updateTitle("§1Novo Título");
 ```
 
 ### 3️⃣ Atualizando as Linhas do ScoreBoard
