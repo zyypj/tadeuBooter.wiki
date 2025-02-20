@@ -11,6 +11,7 @@ O **Sistema de Inventários** do **TadeuBooter** simplifica a criação, manipul
 - **Inventários Simples**
 - **Inventários Globais**
 - **Inventários Paginados**
+- **Inventário da Bigorna**
 - **Sistema de Atualização Dinâmica**
 - **Suporte a Callbacks de Cliques**
 
@@ -32,11 +33,13 @@ O sistema se baseia em **Inventários (`CustomInventoryImpl`)**, **Viewers (`Vie
 CustomInventoryImpl
 ├── GlobalInventory
 ├── PagedInventory
+├── AnvilInventory
 └── SimpleInventory
 
 ViewerImpl
 ├── GlobalViewer
 ├── PagedViewer
+├── AnvilViewer
 └── SimpleViewer
 
 InventoryEditor → Manipula os itens do inventário
@@ -53,6 +56,29 @@ InventoryEditor → Manipula os itens do inventário
 ---
 
 ## Como Criar Inventários
+
+### Criando um Inventário de Bigorna
+```java
+import com.github.zyypj.tadeuBooter.minecraft.inventories.inventory.impl.anvil.AnvilInventory;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+public class MeuInventarioAnvil extends AnvilInventory {
+
+    public MeuInventarioAnvil() {
+        super("meuAnvil", "Renomeie seu item", new ItemStack(Material.PAPER));
+        
+        // Definir o comportamento ao receber um input
+        this.setOnInput(input -> System.out.println("Jogador digitou: " + input));
+        
+        // Definir ações para eventos específicos
+        this.setOnConfirm(player -> player.sendMessage("§aVocê confirmou a entrada!"));
+        this.setOnCancel(player -> player.sendMessage("§cVocê cancelou a entrada."));
+        this.setOnClose(player -> player.sendMessage("§eInventário fechado."));
+    }
+}
+```
 
 ### Criando um Inventário Simples
 ```java
