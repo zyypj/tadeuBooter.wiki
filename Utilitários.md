@@ -26,6 +26,7 @@ Cada utilitário encapsula operações específicas, permitindo fácil manipula�
 3. **`ItemBuilder`**: Facilita a criação e personalização de itens no Minecraft.
 4. **`CooldownController`**: Gerencia cooldowns para jogadores.
 5. **`ActionBarBuilder`**: Envia mensagens no Action Bar para jogadores.
+6. **`HologramBuilder`**: Gerencia a criação e atualização de hologramas no Minecraft.
 
 ### 🔹 Principais Funcionalidades
 - **Enviar títulos personalizados** com `TitleBuilder`.
@@ -33,6 +34,7 @@ Cada utilitário encapsula operações específicas, permitindo fácil manipula�
 - **Criar e modificar itens** de maneira simples com `ItemBuilder`.
 - **Gerenciar cooldowns** de habilidades ou comandos com `CooldownController`.
 - **Enviar mensagens para o Action Bar** com `ActionBarBuilder`.
+- **Criar hologramas customizados** para exibir informações visuais no jogo com `HologramBuilder`.
 
 ---
 
@@ -91,6 +93,22 @@ if (cooldown.isInCooldown("habilidade")) {
 Envia mensagens para a barra de ação do jogador.
 ```java
 new ActionBarBuilder().sendActionBar("&aVocê ganhou 100 moedas!", jogador);
+```
+
+#### `HologramBuilder`
+Gerencia hologramas personalizados no Minecraft, permitindo exibir textos flutuantes acima de locais específicos.
+```java
+Location location = jogador.getLocation().add(0, 2, 0);
+UUID hologramId = HologramBuilder.createHologram(location, Arrays.asList(
+    "&aHolograma de Teste",
+    "&bCriado pelo HologramBuilder",
+    "&ePosição: " + location.getBlockX() + ", " + location.getBlockY() + ", " + location.getBlockZ()
+));
+```
+Também é possível atualizar ou remover um holograma existente:
+```java
+HologramBuilder.updateHologram(hologramId, Arrays.asList("&cTexto atualizado!"));
+HologramBuilder.removeHologram(hologramId);
 ```
 
 ---
