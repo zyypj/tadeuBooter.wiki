@@ -25,7 +25,7 @@ E a dependência:
 <dependency>
     <groupId>com.github.zyypj</groupId>
     <artifactId>tadeuBooter</artifactId>
-    <version>1.5/version>
+    <version>1.5.1/version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ repositories {
 E a dependência:
 ```gradle
 dependencies {
-    implementation 'com.github.zyypj:tadeuBooter:1.5'
+    implementation 'com.github.zyypj:tadeuBooter:1.5.1'
 }
 ```
 
@@ -61,7 +61,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.zyypj:tadeuBooter:1.5'
+    implementation 'com.github.zyypj:tadeuBooter:1.5.1'
 }
 
 shadowJar {
