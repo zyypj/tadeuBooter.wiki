@@ -65,7 +65,7 @@ dependencies {
 }
 
 shadowJar {
-    relocate 'com.github.zyypj.tadeuBooter', 'com.github.zyypj.relocated.tadeuBooter'
+    relocate 'com.github.zyypj.tadeuBooter', '[SUA-PACKAGE].relocated.tadeuBooter'
     minimize()
 }
 
