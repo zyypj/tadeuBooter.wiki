@@ -1,117 +1,142 @@
 # Sistema de Configuração YAML
 
-Este documento detalha o funcionamento da classe `YAML` dentro do **TadeuBooter**, explicando seu uso, funcionalidades e exemplos práticos de como gerenciar arquivos de configuração YAML em um ambiente Minecraft.
+Este documento descreve o funcionamento da classe `YAML` da API do **TadeuBooter** (pacote `com.github.zyypj.tadeuBooter.api.file`), explicando seu uso, funcionalidades e exemplos práticos para gerenciar arquivos de configuração YAML em plugins Minecraft.
 
 ---
 
 ## Introdução
 
-A classe `YAML` foi projetada para simplificar o gerenciamento de arquivos de configuração no **TadeuBooter**. Ela estende `YamlConfiguration` do Bukkit e oferece métodos personalizados para manipulação eficiente de configurações, incluindo:
-- **Carregamento e salvamento automático** de arquivos de configuração.
-- **Tradução de códigos de cor** dentro de strings YAML.
-- **Criação de configurações padrão** caso um valor ainda não esteja definido.
-- **Validação e recarregamento** automático do arquivo de configuração.
+A classe `YAML` foi criada para simplificar a manipulação de arquivos de configuração, estendendo a `YamlConfiguration` do Bukkit. Entre suas funcionalidades, destacam-se:
 
+- **Carregamento Automático:** Ao ser instanciada, o arquivo de configuração é carregado automaticamente. Se não existir, o sistema tenta copiar um recurso padrão do plugin ou cria um novo arquivo.
+- **Salvamento e Recarregamento:** Permite salvar alterações e recarregar a configuração conforme necessário.
+- **Tradução de Cores:** Métodos específicos convertem códigos de cor (usando `&`) para o formato adequado, facilitando a formatação de mensagens.
+- **Definição de Valores Padrão:** Caso um valor não esteja definido, é possível configurá-lo automaticamente.
+- **Backup de Arquivos:** Possibilita a criação de backups para garantir a segurança das configurações.
+- **Utilitários Adicionais:** Funções como `getOrSet` e `getKeysRecursive` auxiliam na recuperação e gerenciamento de dados.
+
+---
 
 ## Como Funciona?
 
-A classe `YAML` segue um modelo simples e eficiente:
-- No momento da instanciação, o arquivo de configuração é **carregado automaticamente**.
-- Caso o arquivo não exista, ele é **criado e preenchido com valores padrão**.
-- É possível **salvar e recarregar** a configuração a qualquer momento.
+A classe opera seguindo um fluxo simples e robusto:
 
-### 🔹 Estrutura do Sistema
-1. **Instanciação**: O arquivo de configuração é carregado no construtor.
-2. **Modificação**: Valores podem ser modificados e salvos automaticamente.
-3. **Recuperação de Valores**: Suporte para strings, listas, booleanos, inteiros e doubles.
-4. **Tradução de Cores**: Suporte para códigos de cor `&`.
+1. **Instanciação e Carregamento:**  
+   Ao criar uma nova instância, o arquivo de configuração é carregado. Se o arquivo não existir, o sistema utiliza o recurso do plugin ou cria um novo arquivo.
 
+2. **Salvamento e Recarregamento:**  
+   Métodos como `save()` e `reload()` permitem salvar alterações e atualizar a configuração de forma dinâmica.
+
+3. **Tradução de Cores:**  
+   Métodos como `getString` e `getStringList` suportam a tradução de códigos de cor (`&`) para facilitar a formatação de mensagens.
+
+4. **Backup e Gerenciamento:**  
+   A função `backup(String suffix)` cria cópias de segurança do arquivo de configuração, evitando perdas acidentais.
+
+---
 
 ## Como Usar?
 
-### 1️⃣ Criando e Carregando um Arquivo YAML
+### 1️⃣ Instanciando e Carregando a Configuração
 
 ```java
+import com.github.zyypj.tadeuBooter.api.file.YAML;
+import org.bukkit.plugin.Plugin;
+
 Plugin plugin = ...; // Referência ao plugin principal
 YAML config = new YAML("config.yml", plugin);
 ```
 
-Isso carregará automaticamente o arquivo `config.yml` dentro da pasta do plugin.
+Caso seja necessário especificar um diretório diferente, utilize o construtor que recebe um `File`.
 
 ---
 
-### 2️⃣ Definindo Valores no YAML
+### 2️⃣ Salvando e Atualizando Valores
 
-```java
-config.set("mensagem.boasvindas", "&aBem-vindo ao servidor!", true);
-```
+- **Salvar com salvamento imediato:**
+  ```java
+  config.set("mensagem.boasvindas", "&aBem-vindo ao servidor!", true);
+  ```
+  O parâmetro `true` indica que o arquivo será salvo logo após a alteração.
 
-O terceiro parâmetro (`true`) garante que o valor seja salvo imediatamente no arquivo YAML.
-
----
-
-### 3️⃣ Obtendo Valores do YAML
-
-#### 🔹 Recuperando Strings com Tradução de Cores
-```java
-String mensagem = config.getString("mensagem.boasvindas", true);
-player.sendMessage(mensagem);
-```
-
-#### 🔹 Recuperando Inteiros
-```java
-int maxPlayers = config.getInt("servidor.maximo_jogadores", 100);
-```
-
-#### 🔹 Recuperando Booleanos
-```java
-boolean pvpAtivo = config.getBoolean("config.pvp", false);
-```
-
-#### 🔹 Recuperando Listas de Strings com Cores
-```java
-List<String> mensagens = config.getStringList("mensagens.lista", true);
-mensagens.forEach(player::sendMessage);
-```
+- **Definir valor padrão se a chave não existir:**
+  ```java
+  config.setDefault("config.pvp", true);
+  ```
 
 ---
 
-### 4️⃣ Salvando e Recarregando a Configuração
+### 3️⃣ Recuperando Valores com Tradução de Cores
 
-#### 🔹 Salvando Alterações
-```java
-config.save();
-```
+- **Recuperar uma string com tradução de cores:**
+  ```java
+  String mensagem = config.getString("mensagem.boasvindas", true);
+  player.sendMessage(mensagem);
+  ```
 
-#### 🔹 Recarregando Configurações
-```java
-config.reload();
-```
+- **Recuperar uma lista de strings com tradução de cores:**
+  ```java
+  List<String> mensagens = config.getStringList("mensagens.lista", true);
+  mensagens.forEach(player::sendMessage);
+  ```
+
+- **Recuperar ou definir um valor automaticamente:**
+  ```java
+  int maxPlayers = config.getOrSet("servidor.maximo_jogadores", 100);
+  ```
+
+- **Formatar uma string com parâmetros:**
+  ```java
+  String formatted = config.getFormatted("mensagem.formatada", "Jogador");
+  ```
 
 ---
 
-### 5️⃣ Definindo Valores Padrão
-Caso um valor não exista no arquivo, ele pode ser definido automaticamente:
-```java
-config.setDefault("config.pvp", true);
-```
-Isso evita que a chave fique ausente do YAML.
+### 4️⃣ Outras Operações
+
+- **Criar Backup do Arquivo:**
+  ```java
+  config.backup("2025-04-04");
+  ```
+
+- **Salvar Alterações:**
+  ```java
+  config.save();
+  ```
+
+- **Recarregar a Configuração:**
+  ```java
+  config.reload();
+  ```
+
+- **Verificar Existência do Arquivo:**
+  ```java
+  boolean exists = config.exists();
+  ```
+
+- **Excluir o Arquivo de Configuração:**
+  ```java
+  boolean deleted = config.delete();
+  ```
+
+- **Recuperar Chaves Recursivamente:**
+  ```java
+  List<String> keys = config.getKeysRecursive("alguma.secao");
+  ```
 
 ---
 
 ## Benefícios da Classe `YAML`
 
-✅ **Facilidade de Uso**: Simplifica a manipulação de arquivos YAML sem precisar chamar `saveDefaultConfig` manualmente.
-✅ **Performance Otimizada**: Salvamento condicional evita operações desnecessárias no disco.
-✅ **Tradução Automática de Cores**: Permite usar `&` em mensagens YAML para formatação.
-✅ **Evita Exceções**: Gerencia automaticamente erros comuns, como arquivos ausentes ou configurações inválidas.
-
+✅ **Facilidade de Integração:** Automatiza o carregamento e criação de arquivos, eliminando a necessidade de chamadas manuais de configuração.  
+✅ **Segurança e Confiabilidade:** Recursos de backup e salvamento garantem a integridade dos dados.  
+✅ **Flexibilidade:** Suporta múltiplos tipos de valores, tradução de cores e recuperação de dados de forma intuitiva.  
+✅ **Utilitários Avançados:** Métodos como `getOrSet` e `getKeysRecursive` facilitam o gerenciamento avançado de configurações.
 
 ---
 
 ## Conclusão
 
-A classe `YAML` do **TadeuBooter** é uma solução eficiente para gerenciar configurações YAML dentro de plugins Minecraft, oferecendo uma API simplificada e poderosa para armazenamento e recuperação de dados.
+A classe `YAML` da API do **TadeuBooter** oferece uma abordagem robusta e simplificada para o gerenciamento de arquivos de configuração YAML em plugins Minecraft. Com funcionalidades que abrangem desde o carregamento automático e tradução de cores até backup e operações avançadas, ela é uma ferramenta essencial para desenvolvedores que buscam eficiência e segurança na manipulação de configurações.
 
-Caso tenha dúvidas ou precise de mais detalhes, fique à vontade para abrir uma **Issue** no repositório!
-
+Caso tenha dúvidas ou precise de mais informações, consulte a documentação oficial ou abra uma **Issue** no repositório do projeto.
