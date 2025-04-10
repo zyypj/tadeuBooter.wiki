@@ -25,7 +25,7 @@ E a dependência:
 <dependency>
     <groupId>com.github.zyypj</groupId>
     <artifactId>tadeuBooter</artifactId>
-    <version>1.7</version>
+    <version>1.7.1</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ repositories {
 E a dependência:
 ```gradle
 dependencies {
-    implementation 'com.github.zyypj:tadeuBooter:1.7'
+    implementation 'com.github.zyypj:tadeuBooter:1.7.1'
 }
 ```
 
@@ -61,7 +61,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.zyypj:tadeuBooter:1.7'
+    implementation 'com.github.zyypj:tadeuBooter:1.7.1'
 }
 
 shadowJar {
@@ -137,7 +137,7 @@ Contribuições são bem-vindas! Se encontrar problemas ou tiver sugestões de m
 
 ## Links úteis
 
-- [JitPack - TadeuBooter](https://jitpack.io/#zyypj/tadeuBooter/v1.7)
+- [JitPack - TadeuBooter](https://jitpack.io/#zyypj/tadeuBooter/v1.7.1)
 - [Repositório no GitHub](https://github.com/zyypj/tadeuBooter)
 
 ---
