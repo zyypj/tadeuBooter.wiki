@@ -19,7 +19,7 @@ E a dependência:
 <dependency>
     <groupId>com.github.zyypj</groupId>
     <artifactId>tadeuBooter</artifactId>
-    <version>1.7.2</version>
+    <version>1.8.1</version>
 </dependency>
 ```
 
@@ -33,7 +33,7 @@ repositories {
 E a dependência:
 ```gradle
 dependencies {
-    implementation 'com.github.zyypj:tadeuBooter:1.7.2'
+    implementation 'com.github.zyypj:tadeuBooter:1.8.1'
 }
 ```
 
