@@ -1,24 +1,18 @@
-# TadeuBooter
+**Bem-vindo a biblioteca TadeuBooter. Este projeto tem como objetivo fornecer um booter para facilitar o desenvolvimento de sistemas para Minecraft e suas aplicações.**
 
-Bem-vindo ao repositório **TadeuBooter**. Este projeto tem como objetivo fornecer um booter para gerenciamento de diversas funções dentro do ambiente Minecraft e suas aplicações.
+***
 
----
-
-## Como Usar no Seu Projeto
-
+# Como usar no seu projeto
 ### 1. Adicionando a Dependência
+O **TadeuBooter** está disponível no [JitPack](https://jitpack.io/#zyypj/tadeuBooter/), facilitando sua integração com projetos que utilizam Maven ou Gradle.
 
-O **TadeuBooter** está disponível no [[JitPack]](https://jitpack.io/), facilitando sua integração com projetos que utilizam Maven ou Gradle.
-
-#### Maven
-Adicione o repositório JitPack ao `pom.xml`:
+### Maven
+Adicione o repositório JitPack em ``pom.xml``:
 ```xml
-<repositories>
-    <repository>
-        <id>jitpack.io</id>
-        <url>https://jitpack.io</url>
-    </repository>
-</repositories>
+<repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+</repository>
 ```
 E a dependência:
 ```xml
@@ -29,8 +23,8 @@ E a dependência:
 </dependency>
 ```
 
-#### Gradle
-Adicione o repositório no `build.gradle`:
+### Gradle
+Adicione o repositório em ``build.gradle``:
 ```gradle
 repositories {
     maven { url 'https://jitpack.io' }
@@ -43,40 +37,10 @@ dependencies {
 }
 ```
 
-### 2. Relocate: OBRIGATÓRIO
+### 2. Relocate:
+É obrigatório transferir todas packages e classes do booter para seu plugin na hora de builder, aqui está como você fará isso:
 
-#### Com Gradle (Shadow Plugin)
-```gradle
-plugins {
-    id 'java'
-    id("com.github.johnrengelman.shadow") version "7.1.0"
-}
-
-group = 'com.github.zyypj'
-version = '1.0'
-
-repositories {
-    mavenCentral()
-    maven { url 'https://jitpack.io' }
-}
-
-dependencies {
-    implementation 'com.github.zyypj:tadeuBooter:1.7.2'
-}
-
-shadowJar {
-    relocate 'com.github.zyypj.tadeuBooter', '[SUA-PACKAGE].relocated.tadeuBooter'
-    minimize()
-}
-
-tasks {
-    build {
-        dependsOn shadowJar
-    }
-}
-```
-
-#### Com Maven (Shade Plugin)
+### Com Maven (Shade Plugin):
 ```xml
 <build>
     <plugins>
@@ -94,9 +58,7 @@ tasks {
                         <relocations>
                             <relocation>
                                 <pattern>com.github.zyypj.tadeuBooter</pattern>
-                                # Realoque para: sua.package.relocated.tadeuBooter
-                                # Exemplo:
-                                <shadedPattern>com.github.zyypj.relocated.tadeuBooter</shadedPattern> 
+                                <shadedPattern>[SUA PACKAGE].relocated.tadeuBooter</shadedPattern> 
                             </relocation>
                         </relocations>
                     </configuration>
@@ -107,39 +69,36 @@ tasks {
 </build>
 ```
 
----
+### Com Gradle (Shadow Jar):
+Adicione o plugin:
+```gradle
+plugins {
+    id 'java'
+    # Para java 1.8
+    id("com.github.johnrengelman.shadow") version "7.1.0"
+}
+```
+Faça a configuração do plugin:
+```gradle
 
-## Estrutura do Projeto
+shadowJar {
+    relocate 'com.github.zyypj.tadeuBooter', '[SUA-PACKAGE].relocated.tadeuBooter'
+    minimize()
+}
 
-### Funcionalidades Principais
-- **Gerenciamento de Scoreboard**: Suporte para integração com diferentes sistemas e personalização avançada.
-- **Manipulação de Texto**: Construção de mensagens estilizadas, barras de progresso e formatação de textos.
-- **Sistema de Atualização**: Atualizador automático para garantir que o booter esteja sempre atualizado.
-- **Gerenciamento de Pacotes**: Utiliza **ProtocolLib** para manipulação avançada de pacotes, incluindo animações, hologramas e partículas.
-- **Sistema de Banco de Dados**: Suporte a MySQL e SQLite para armazenar e recuperar informações de forma eficiente.
-- **Serialização de Dados**: Métodos para salvar e carregar informações de inventário, localização e outras estruturas complexas.
-- **Utilitários para Desenvolvimento**: Inclui cache, ferramentas de depuração e gerenciamento de requisições HTTP.
+tasks {
+    build {
+        dependsOn shadowJar
+    }
+}
+```
 
-📌 **A manipulação de pacotes requer ProtocolLib para funcionamento adequado.**
+***
 
----
+# Agradecimentos
+Obrigado ao [syncwrld](https://github.com/syncwrld) pela disponibilidade de alguns códigos.
 
-## Agradecimentos
+***
 
-Obrigado ao [**syncwrld**](https://github.com/syncwrld) pela disponibilidade de alguns códigos.
-
----
-
-## Contribuições e Feedback
+# Contribuições e Feedback
 Contribuições são bem-vindas! Se encontrar problemas ou tiver sugestões de melhorias, sinta-se à vontade para abrir uma [issue](https://github.com/zyypj/tadeuBooter/issues) ou enviar um [pull request](https://github.com/zyypj/tadeuBooter/pulls).
-
----
-
-## Links úteis
-
-- [JitPack - TadeuBooter](https://jitpack.io/#zyypj/tadeuBooter/v1.7.2)
-- [Repositório no GitHub](https://github.com/zyypj/tadeuBooter)
-
----
-
-# Lembrando, eu sou o Tadeu :D
