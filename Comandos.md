@@ -19,16 +19,6 @@ com.github.zyypj.tadeuBooter.api.minecraft.command
 
 ---
 
-## Instalação
-
-1. Adicione a dependência Reflections (para varredura de anotações) no seu **build.gradle** ou **pom.xml**:
-   ```groovy
-   implementation 'org.reflections:reflections:0.10.2'
-   ```
-2. Inclua o módulo de comandos `tadeuBooter` no classpath do seu plugin.
-
----
-
 ## Anotações Disponíveis
 
 ### @Command
