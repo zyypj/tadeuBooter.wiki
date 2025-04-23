@@ -1,6 +1,6 @@
 # Sistema de Comandos via Anotações
 
-Este módulo fornece um sistema de comandos baseado em anotações para plugins Bukkit/Spigot, permitindo definir comandos, subcomandos e autocompleção de forma simples e sem boilerplate.
+Este módulo fornece um sistema de comandos baseado em anotações para plugins Bukkit/Spigot, permitindo definir comandos, subcomandos de profundidade ilimitada, autocompleção e validação de argumentos de forma simples e sem boilerplate.
 
 ---
 
@@ -9,165 +9,184 @@ Este módulo fornece um sistema de comandos baseado em anotações para plugins 
 ```
 com.github.zyypj.tadeuBooter.api.minecraft.command
 ├── annotation
+│   ├── ArgType.kt        # enum de tipos suportados (INT, DOUBLE etc.)
+│   ├── Validate.kt       # @Validate para checar argumentos
 │   ├── Command.kt        # @Command
 │   ├── Execute.kt        # @Execute
-│   ├── SubCommand.kt     # @SubCommand
-│   └── TabComplete.kt    # @TabComplete
+│   ├── SubCommand.kt     # @SubCommand com caminho hierárquico
+│   └── TabComplete.kt    # @TabComplete com caminho hierárquico
 └── core
-    └── CommandRegister.kt # registro de instâncias anotadas
+    └── CommandRegister.kt # registra instâncias anotadas
 ```
 
 ---
 
 ## Anotações Disponíveis
 
-### @Command
-Anota uma classe como comando principal.
+### `@Command`  
+Marca uma classe como comando principal.
+
 ```kotlin
 @Target(CLASS)
 @Retention(RUNTIME)
 annotation class Command(
-    val name: String,
-    val description: String = "",
-    val usage: String = "",
-    val aliases: Array<String> = [],
-    val permission: String = "",
-    val permissionMessage: String = "§cVocê não tem permissão para usar este comando."
+  val name: String,
+  val description: String = "",
+  val usage: String = "",
+  val aliases: Array<String> = [],
+  val permission: String = "",
+  val permissionMessage: String = "§cVocê não tem permissão para usar este comando."
 )
 ```
 
-### @Execute
-Marca o método executor de comando. Deve ter assinatura `(CommandSender, Array<String>) -> Boolean`.
+### `@Execute`  
+Marca um método executor de comando (raiz ou subcomando).  
+Assinatura esperada: `(sender: CommandSender, args: Array<String>) -> Boolean`.
+
 ```kotlin
 @Target(FUNCTION)
 @Retention(RUNTIME)
 annotation class Execute
 ```
 
-### @SubCommand
-Define um método como subcomando.
+### `@SubCommand`  
+Define um subcomando em qualquer nível de profundidade.  
+
 ```kotlin
 @Target(FUNCTION)
 @Retention(RUNTIME)
 annotation class SubCommand(
-    val name: String,
-    val permission: String = "",
-    val permissionMessage: String = "§cVocê não tem permissão para usar este subcomando."
+  val path: Array<String>,                      // exemplo: ["guild","givepoints"]
+  val permission: String = "",                  // permissão específica
+  val permissionMessage: String = "§cVocê não tem permissão para usar este subcomando."
 )
 ```
 
-### @TabComplete
-Indica método de autocompleção para comando raiz ou subcomando.
+### `@TabComplete`  
+Fornece sugestões de autocompleção para um caminho hierárquico.
+
 ```kotlin
 @Target(FUNCTION)
 @Retention(RUNTIME)
 annotation class TabComplete(
-    val forSub: String = ""   // vazio = raiz
+  val path: Array<String> = []  // vazio = raiz; ex: ["guild","givepoints"]
+)
+```
+
+### `@Validate` e `ArgType`  
+Valida tipos de argumentos antes da execução.
+
+```kotlin
+enum class ArgType { INT, LONG, DOUBLE, BOOLEAN, STRING }
+
+@Repeatable
+@Target(FUNCTION)
+@Retention(RUNTIME)
+annotation class Validate(
+  val index: Int,                 // índice do argumento (0-based)
+  val type: ArgType,              // tipo esperado
+  val errorMessage: String = "Argumento inválido"
 )
 ```
 
 ---
 
-## Definindo Comandos
+## Definindo Comandos e Subcomandos
 
-Exemplo de uso em **Kotlin**:
+### Exemplo: `/guild givepoints <guild> <points>`
+
 ```kotlin
 @Command(
-  name = "warp",
-  description = "Gerencia warps",
-  usage = "/warp <sub> [args]",
-  aliases = ["tp"],
-  permission = "myplugin.warp",
-  permissionMessage = "§cVocê não tem permissão para usar o /warp."
+  name = "guild",
+  description = "Gerencia guilds",
+  usage = "/guild <sub> [args]",
+  permission = "guild.base",
+  permissionMessage = "§cVocê não tem permissão para usar /guild."
 )
-class WarpCommand {
+class GuildCommand {
 
   @Execute
   fun onRoot(sender: CommandSender, args: Array<String>): Boolean {
-    sender.sendMessage("Uso: /warp add|remove|list")
+    sender.sendMessage("Uso: /guild givepoints <guild> <points>")
     return true
   }
 
   @SubCommand(
-    name = "add",
-    permission = "myplugin.warp.add",
-    permissionMessage = "§cVocê não pode adicionar warps."
+    path = ["givepoints"],
+    permission = "guild.givepoints",
+    permissionMessage = "§cSem permissão para dar pontos."
   )
+  @Validate(index = 0, type = ArgType.STRING, errorMessage = "Nome da guild inválido.")
+  @Validate(index = 1, type = ArgType.INT,    errorMessage = "Pontos devem ser número inteiro.")
   @Execute
-  fun onAdd(sender: CommandSender, args: Array<String>): Boolean {
-    // lógica de criação
+  fun givePoints(sender: CommandSender, args: Array<String>): Boolean {
+    val guildName = args[0]
+    val points    = args[1].toInt()
+    GuildManager.givePoints(guildName, points)
+    sender.sendMessage("§a${points} pontos adicionados à guild $guildName.")
     return true
   }
 
-  @TabComplete(forSub = "")
-  fun completeRoot(sender: CommandSender, args: Array<String>): List<String> =
-    listOf("add","remove","list").filter { it.startsWith(args.getOrNull(0) ?: "") }
-
-  @TabComplete(forSub = "remove")
-  fun completeRemove(sender: CommandSender, args: Array<String>): List<String> =
-    WarpManager.list(sender.uniqueId).filter { it.startsWith(args.getOrNull(0) ?: "") }
+  @TabComplete(path = ["givepoints"])
+  fun completeGivePoints(sender: CommandSender, args: Array<String>): List<String> {
+    return when (args.size) {
+      1 -> GuildManager.listAll().filter { it.startsWith(args[0], ignoreCase = true) }
+      else -> emptyList()
+    }
+  }
 }
 ```
 
-Exemplo em **Java**:
-```java
-@Command(name = "home", permission = "myplugin.home")
-public class HomeCommand {
-
-  @Execute
-  public boolean onRoot(CommandSender sender, String[] args) { /* ... */ }
-
-  @SubCommand(name = "set", permission = "myplugin.home.set")
-  @Execute
-  public boolean onSet(CommandSender sender, String[] args) { /* ... */ }
-
-  @TabComplete(forSub = "set")
-  public List<String> completeSet(CommandSender sender, String[] args) { /* ... */ }
-}
-```
+Este exemplo permite `/guild givepoints MyGuild 10`, valida os dois parâmetros antes de chamar o método e fornece autocompleção para o nome da guild.
 
 ---
 
 ## Registro de Comandos
 
-No método `onEnable()` do seu plugin, chame:
+No `onEnable()` do seu plugin, registre todas as instâncias:
+
 ```kotlin
 override fun onEnable() {
   CommandRegister.registerCommands(
     this,
-    WarpCommand(),
-    TeleportCommand(),
-    HomeCommand()
+    GuildCommand(),
+    OutroCommand(),
+    MaisUmCommand()
   )
 }
 ```
-Isso registra cada instância anotada, lendo suas anotações e criando comandos no servidor.
+
+O `CommandRegister`:
+
+1. Lê `@Command` na classe.
+2. Mapeia todos os métodos `@Execute` (raiz e subcomandos), `@Validate` e `@TabComplete`.
+3. Registra um `org.bukkit.command.Command` dinâmico.
+4. Aplica checagens de permissão, validações e dispatch conforme caminho de argumentos.
 
 ---
 
 ## Permissões e Mensagens
 
-- **Comando raiz**: controle via `permission` e `permissionMessage` em `@Command`.
-- **Subcomando**: define `permission` e `permissionMessage` em `@SubCommand`.
-- Ao faltar permissão, a mensagem customizada é enviada e a execução para.
+- **Raiz**: `permission` e `permissionMessage` em `@Command`.  
+- **Subcomandos**: `permission` e `permissionMessage` em `@SubCommand`.  
+- Ao faltar permissão, envia a mensagem customizada e interrompe execução.
 
 ---
 
-## Autocompleção (Tab-Complete)
+## Autocompleção
 
-- Métodos anotados com `@TabComplete(forSub="")` fornecem sugestões de subcomandos.
-- `@TabComplete(forSub="nome")` fornece sugestões para argumentos do subcomando.
-- Subcomandos são filtrados automaticamente de acordo com permissões.
-
----
-
-## Interoperabilidade com Java
-
-- Use as mesmas anotações em classes Java.
-- Chame `CommandRegister.registerCommands(this, new SeuHandler())` no `onEnable()`.
+- `@TabComplete(path = [])` → sugestões no nível raiz (p. ex. subcomandos disponíveis).  
+- `@TabComplete(path = ["guild","givepoints"])` → sugestões específicas para o subcomando.  
+- Sugestões são filtradas por permissão dos subcomandos.
 
 ---
 
 ## Resumo
 
-Este sistema permite definir comandos de forma declarativa, usando anotações, sem `plugin.yml` ou implementação manual de `CommandExecutor`. É leve, extensível e funciona em Kotlin e Java.
+- **Hierarquia ilimitada** de subcomandos via `path: Array<String>`.  
+- **Validação de argumentos** com `@Validate` e tipos (`ArgType`).  
+- **Autocompleção contextual** por nível.  
+- **Mensagens customizadas** para negação de permissão.  
+- **Registro simples** em `onEnable()` sem `plugin.yml`.  
+
+Este sistema é leve, extensível e totalmente compatível com Kotlin e Java.
