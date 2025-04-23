@@ -93,6 +93,25 @@ tasks {
 }
 ```
 
+### Extra: Versão BETA
+O **tadeu booter** tem uma versão beta sempre disponível, para usar, use:
+
+### Com Maven
+```xml
+<dependency>
+  <groupId>com.github.zyypj</groupId>
+  <artifactId>tadeuBooter</artifactId>
+  <version>development-SNAPSHOT</version>
+</dependency>
+```
+
+### Com Gradle
+```gradle
+dependencies {
+  implementation 'com.github.zyypj:tadeuBooter:development-SNAPSHOT'
+}
+```
+
 ***
 
 # Agradecimentos
