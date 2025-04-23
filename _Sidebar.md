@@ -1,2 +1,3 @@
 * [Home](/zyypj/tadeuBooter/wiki)  
-* [Inventários](Inventários)  
+* [Inventários](Inventários) 
+* [Comandos](Comandos)
