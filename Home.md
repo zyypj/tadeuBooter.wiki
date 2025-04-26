@@ -115,7 +115,7 @@ dependencies {
 ***
 
 # Agradecimentos
-Obrigado ao [syncwrld](https://github.com/syncwrld) pela disponibilidade de alguns códigos.
+Obrigado ao [syncwrld](https://github.com/syncwrld) pela disponibilidade da base do booter e de alguns códigos.
 
 ***
 
