@@ -76,6 +76,8 @@ plugins {
     id 'java'
     # Para java 1.8
     id("com.github.johnrengelman.shadow") version "7.1.0"
+    # Para Java mais recentes
+    id("com.gradleup.shadow") version "9.0.0-beta13"
 }
 ```
 Faça a configuração do plugin:
@@ -83,7 +85,6 @@ Faça a configuração do plugin:
 
 shadowJar {
     relocate 'com.github.zyypj.tadeuBooter', '[SUA-PACKAGE].relocated.tadeuBooter'
-    minimize()
 }
 
 tasks {
