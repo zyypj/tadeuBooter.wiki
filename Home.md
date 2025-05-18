@@ -84,7 +84,7 @@ Faça a configuração do plugin:
 ```gradle
 
 shadowJar {
-    relocate 'com.github.zyypj.tadeuBooter', '[SUA-PACKAGE].relocated.tadeuBooter'
+    relocate 'me.zyypj.booter', '[SUA-PACKAGE].relocated.tadeuBooter'
 }
 
 tasks {
